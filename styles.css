@@ -1,0 +1,147 @@
+/* ===== Modern Light UI — Arabic RTL ===== */
+:root{
+  --bg: #f7f9fc;
+  --card: #ffffffcc;
+  --ink: #0f172a;
+  --muted:#64748b;
+  --acc1:#5eead4;  /* teal-mint */
+  --acc2:#93c5fd;  /* sky */
+  --acc3:#fda4af;  /* rose */
+  --acc4:#fde68a;  /* amber */
+  --ring:#a5b4fc;  /* indigo-soft */
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --shadow: 0 10px 30px rgba(15,23,42,.10);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-lg: 22px;
+  --blur: 12px;
+  --speed: .25s;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 800px at 85% -10%, #e9f0ff 0%, transparent 60%),
+    radial-gradient(900px 700px at -10% 10%, #e7fff7 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", Tahoma;
+  line-height:1.6;
+}
+.wrap{ max-width:1200px; margin:auto; padding:16px; }
+.hdr{
+  position:sticky; top:0; z-index:5; backdrop-filter: blur(var(--blur));
+  background: #ffffffaa; border-bottom:1px solid #e5e7eb;
+}
+.brand{ display:flex; align-items:center; gap:12px }
+.logo{
+  width:46px; height:46px; border-radius:14px;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  box-shadow: var(--shadow); position:relative; overflow:hidden;
+  animation: float 4s ease-in-out infinite;
+}
+.logo::after{
+  content:""; position:absolute; inset:-40% -40% auto auto; width:130%; height:130%;
+  background: radial-gradient( circle at 30% 30%, #fff8, #fff0 60%);
+  transform: rotate(12deg);
+}
+.title .t1{ font-weight:800; font-size:1.05rem; letter-spacing:.3px }
+.title .t2{ color:var(--muted); font-size:.92rem }
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+.tab{
+  border:none; padding:10px 14px; border-radius:14px; cursor:pointer;
+  background:#fff; transition: transform var(--speed), box-shadow var(--speed), background var(--speed);
+  box-shadow: var(--shadow); color:var(--muted); font-weight:800;
+}
+.tab.active{ background: linear-gradient(135deg,#fff, #f6faff); color:#111827; outline: 2px solid #eef2ff; }
+.tab:hover{ transform: translateY(-2px); }
+
+.grid{ display:grid; gap:14px }
+.cols-2{ grid-template-columns: 1fr }
+.cols-3{ grid-template-columns: 1fr 1fr 1fr }
+@media(min-width:900px){
+  .cols-2{ grid-template-columns: 1fr 1fr }
+}
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:16px; backdrop-filter: blur(var(--blur));
+  border:1px solid #e5e7eb80;
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+.card:hover{ transform: translateY(-2px) scale(1.002); box-shadow: 0 14px 40px rgba(15,23,42,.12); }
+h2{ margin:0 0 8px 0; font-size:1.1rem }
+h3{ margin:0 0 8px 0; font-size:1rem; color:#0f172a }
+.muted{ color:var(--muted); font-size:.92rem }
+label{ display:block; font-size:.9rem; color:#0f172a; margin-bottom:6px; }
+input,select,textarea{
+  width:100%; background:#fff; border:1px solid #e5e7eb; color:#0f172a;
+  border-radius:14px; padding:10px 12px; outline:none;
+  transition: box-shadow var(--speed), border var(--speed), transform var(--speed);
+}
+input:focus,select:focus,textarea:focus{ border-color: var(--ring); box-shadow: 0 0 0 4px #a5b4fc33; }
+textarea{ min-height:90px; resize:vertical }
+.row{ display:grid; grid-template-columns:1fr; gap:10px }
+@media(min-width:720px){ .row{ grid-template-columns:1fr 1fr } }
+.btn{
+  border:none; padding:10px 14px; border-radius:16px; font-weight:800; cursor:pointer;
+  box-shadow: var(--shadow); transition: transform var(--speed), box-shadow var(--speed), filter var(--speed);
+  background: linear-gradient(135deg, var(--acc2), var(--acc1)); color:#0b1220;
+}
+.btn:hover{ transform: translateY(-2px); filter:saturate(1.06) }
+.btn.ghost{ background: linear-gradient(135deg, #fff, #f2f6ff); color:#0f172a; }
+.btn.danger{ background: linear-gradient(135deg, #fee2e2, #fecaca); color:#7f1d1d; }
+.toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.space-between{ justify-content:space-between }
+.mt{ margin-top:10px }
+.mb{ margin-bottom:10px }
+
+table{ width:100%; border-collapse:separate; border-spacing:0 10px; }
+th,td{ text-align:right; padding:10px 12px; }
+thead th{ color:#334155; font-size:.88rem; }
+.table-wrap tbody tr{ background:#fff; box-shadow: var(--shadow); }
+tbody tr td{ border-top:1px solid #eef2ff; border-bottom:1px solid #eef2ff }
+tbody tr td:first-child{ border-radius:14px 0 0 14px }
+tbody tr td:last-child{ border-radius:0 14px 14px 0 }
+
+.pill{ display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:20px; font-weight:800; font-size:.8rem }
+.pill.ok{ background:#ecfdf5; color:#065f46 }
+.pill.warn{ background:#fffbeb; color:#92400e }
+.pill.bad{ background:#fef2f2; color:#991b1b }
+
+.stat{ display:flex; align-items:center; gap:10px }
+.dot{ width:12px; height:12px; border-radius:8px; box-shadow: inset 0 0 0 4px #fff }
+.d1{ background:var(--acc1) } .d2{ background:var(--acc2) } .d3{ background:var(--acc3) }
+.stat-num{ font-weight:900; font-size:1.2rem }
+
+.chip{ display:inline-block; padding:6px 10px; border-radius:16px; background:#f1f5f9; color:#0f172a; font-weight:800; font-size:.78rem }
+.soft{
+  background: linear-gradient(180deg,#ffffffcc,#ffffffb5); border: 1px solid #e5e7eb80; border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px #00000010, inset 0 1px #fff;
+}
+.floating{
+  position:fixed; inset:auto 16px 16px auto; z-index:9;
+  background:linear-gradient(135deg,var(--acc1),var(--acc2)); color:#0f172a;
+  border-radius:22px; padding:12px 16px; box-shadow: var(--shadow); cursor:pointer; font-weight:800
+}
+.thumbs{ display:flex; gap:6px; flex-wrap:wrap }
+.thumbs img{ width:64px; height:64px; object-fit:cover; border-radius:10px; border:1px solid #e5e7eb }
+
+.hidden{ display:none !important }
+.divider{ height:1px; background:#e5e7eb; margin:10px 0 14px 0 }
+.legend{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+.legend .lg{ display:flex; align-items:center; gap:6px; font-size:.85rem; color:#334155 }
+.legend .sw{ width:14px; height:14px; border-radius:6px; box-shadow: var(--shadow) }
+
+.print-wrap{ max-width:900px; margin:auto; padding:16px; font-family:inherit }
+.table-wrap{ overflow:auto }
+
+@keyframes float{
+  0%{ transform: translateY(0) }
+  50%{ transform: translateY(-3px) }
+  100%{ transform: translateY(0) }
+}

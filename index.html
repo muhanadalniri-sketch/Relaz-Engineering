@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لوحة شغل Rekaz — WO & Nama</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="title">
+        <div class="t1">لوحة شغل Rekaz — ملخص وتخزين</div>
+        <div class="t2">WO نفط عُمان + مشاريع نماء (صرف صحي)</div>
+      </div>
+    </div>
+    <nav class="wrap tabs">
+      <button class="tab active" data-tab="dash">الملخص</button>
+      <button class="tab" data-tab="add">إضافة شغل</button>
+      <button class="tab" data-tab="list">كل الأشغال</button>
+      <button class="tab" data-tab="settings">إعدادات & نسخ احتياطي</button>
+    </nav>
+  </header>
+
+  <main class="wrap main">
+    <!-- Dashboard -->
+    <section id="tab-dash" class="grid cols-2">
+      <div class="card soft">
+        <h2>مؤشرات عامة</h2>
+        <div class="grid cols-3">
+          <div class="stat card">
+            <div class="dot d2"></div>
+            <div>
+              <div class="muted">عدد الأشغال</div>
+              <div id="stat-total" class="stat-num">0</div>
+            </div>
+          </div>
+          <div class="stat card">
+            <div class="dot d1"></div>
+            <div>
+              <div class="muted">التكلفة الإجمالية</div>
+              <div id="stat-cost" class="stat-num">0 ر.ع</div>
+            </div>
+          </div>
+          <div class="stat card">
+            <div class="dot d3"></div>
+            <div>
+              <div class="muted">أيام العمل المسجلة</div>
+              <div id="stat-days" class="stat-num">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="toolbar">
+          <span class="chip">آخر 90 يوم</span>
+          <button class="btn ghost" id="btn-export">تصدير CSV</button>
+          <button class="btn ghost" id="btn-print">طباعة ملخص شغل محدد</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>أشغال اليوم</h2>
+        <div id="today-jobs" class="muted">لا يوجد.</div>
+      </div>
+
+      <div class="card">
+        <h3>الأشغال حسب الشهر (مكدّس)</h3>
+        <canvas id="chart-month" width="600" height="280"></canvas>
+        <div id="legend-month" class="legend"></div>
+      </div>
+      <div class="card">
+        <h3>تكلفة المواد مقابل العمالة</h3>
+        <canvas id="chart-cost" width="600" height="280"></canvas>
+        <div id="legend-cost" class="legend"></div>
+      </div>
+      <div class="card">
+        <h3>حالة الأشغال</h3>
+        <canvas id="chart-status" width="600" height="280"></canvas>
+        <div id="legend-status" class="legend"></div>
+      </div>
+      <div class="card">
+        <h3>سجل الأيام (آخر 60 يوم)</h3>
+        <div id="work-log" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- Add -->
+    <section id="tab-add" class="grid cols-2 hidden">
+      <form id="job-form" class="card soft">
+        <h2>إضافة شغل جديد</h2>
+        <div class="row">
+          <div>
+            <label>نوع الشغل</label>
+            <select id="f-category" required>
+              <option value="">— اختر —</option>
+              <option value="OmanOil">WO — نفط عُمان (صيانة/استبدال)</option>
+              <option value="Nama">Nama — توصيل صرف صحي</option>
+            </select>
+          </div>
+          <div>
+            <label>عنوان الشغل / الوصف المختصر</label>
+            <input id="f-title" placeholder="مثال: استبدال مضخة / توصيل منزل رقم 12" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>الموقع/المحطة</label>
+            <input id="f-location" placeholder="محطة XXX / ولاية / حي" />
+          </div>
+          <div>
+            <label>الحالة</label>
+            <select id="f-status">
+              <option value="Planned">مخطط</option>
+              <option value="In-Progress">قيد التنفيذ</option>
+              <option value="Done">منجز</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>تاريخ البداية</label>
+            <input type="date" id="f-start" required />
+          </div>
+          <div>
+            <label>تاريخ النهاية</label>
+            <input type="date" id="f-end" required />
+          </div>
+        </div>
+
+        <!-- WO/PTW -->
+        <div id="block-omanoil" class="card hidden">
+          <h3>WO / PTW — نفط عُمان</h3>
+          <div class="row">
+            <div>
+              <label>WO رقم</label>
+              <input id="f-wo" />
+            </div>
+            <div>
+              <label>PTW رقم</label>
+              <input id="f-ptw" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Report رقم (IMR)</label>
+              <input id="f-report" placeholder="IMR-..." />
+            </div>
+            <div>
+              <label>توقيع صاحب المحطة</label>
+              <select id="f-sign">
+                <option value="No">لا</option>
+                <option value="Yes">موقّع</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nama Sewer -->
+        <div id="block-nama" class="card hidden">
+          <h3>تفاصيل صرف صحي — نماء</h3>
+          <div class="row">
+            <div>
+              <label>طول الحفر (م)</label>
+              <input id="f-trench" type="number" step="0.01" />
+            </div>
+            <div>
+              <label>قطر الأنبوب (مم)</label>
+              <input id="f-pipe" type="number" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>سمك BCC (سم)</label>
+              <input id="f-bcc" type="number" step="0.1" />
+            </div>
+            <div>
+              <label>تسليح (كجم)</label>
+              <input id="f-rebar" type="number" step="0.1" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>رسم أوتوكاد — قبل التنفيذ (رابط)</label>
+              <input id="f-cad-before" placeholder="رابط DWG/PDF/صورة" />
+            </div>
+            <div>
+              <label>رسم أوتوكاد — بعد التنفيذ (رابط)</label>
+              <input id="f-cad-after" placeholder="رابط DWG/PDF/صورة" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Costing -->
+        <div class="card">
+          <h3>التكاليف</h3>
+          <div class="row">
+            <div>
+              <label>تقدير تكلفة — مواد (ر.ع)</label>
+              <input id="f-mat" type="number" step="0.001" value="0" />
+            </div>
+            <div>
+              <label>تقدير تكلفة — عمالة (ر.ع)</label>
+              <input id="f-lab" type="number" step="0.001" value="0" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>مواد (اسم،كمية،وحدة،سعر) — سطر لكل مادة</label>
+              <textarea id="f-materials" placeholder="رمل, 5, م3, 6.500&#10;أنابيب UPVC 160مم, 22, م, 3.200"></textarea>
+            </div>
+            <div>
+              <label>العمال (اسم،دور،ساعات،أجر/ساعة) — سطر لكل عامل</label>
+              <textarea id="f-labor" placeholder="سالم, فني, 8, 3.000&#10;خالد, حفار, 6, 2.500"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photos -->
+        <div class="card">
+          <h3>صور قبل / بعد</h3>
+          <div class="row">
+            <div>
+              <label>صور قبل الشغل</label>
+              <input id="f-before" type="file" accept="image/*" multiple />
+              <div id="prev-before" class="thumbs"></div>
+            </div>
+            <div>
+              <label>صور بعد الشغل</label>
+              <input id="f-after" type="file" accept="image/*" multiple />
+              <div id="prev-after" class="thumbs"></div>
+            </div>
+          </div>
+        </div>
+
+        <label>ملاحظات</label>
+        <textarea id="f-notes" placeholder="أي تفاصيل إضافية..."></textarea>
+
+        <div class="toolbar mt">
+          <button class="btn" type="submit">حفظ الشغل</button>
+          <button class="btn ghost" type="reset">تفريغ</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>نصائح سريعة</h2>
+        <ul class="muted">
+          <li>التخزين محلي في المتصفح (localStorage).</li>
+          <li>استخدم “تصدير CSV” للنسخ الاحتياطي أو التحليل في Excel.</li>
+          <li>تقدر تطبع ملخص لأي شغل من “كل الأشغال”.</li>
+        </ul>
+        <div class="divider"></div>
+        <h3>بحث سريع</h3>
+        <input id="quick-search" placeholder="ابحث بالعنوان/الموقع/WO..." />
+        <div id="quick-results" class="muted qres">—</div>
+      </div>
+    </section>
+
+    <!-- List -->
+    <section id="tab-list" class="card hidden">
+      <div class="toolbar space-between mb">
+        <div class="toolbar">
+          <select id="flt-type">
+            <option value="">الكل (النوع)</option>
+            <option value="OmanOil">WO — نفط عُمان</option>
+            <option value="Nama">Nama — صرف صحي</option>
+          </select>
+          <select id="flt-status">
+            <option value="">الكل (الحالة)</option>
+            <option value="Planned">مخطط</option>
+            <option value="In-Progress">قيد التنفيذ</option>
+            <option value="Done">منجز</option>
+          </select>
+          <input type="date" id="flt-from" />
+          <input type="date" id="flt-to" />
+          <button class="btn ghost" id="btn-apply">تطبيق الفلاتر</button>
+          <button class="btn ghost" id="btn-clear">مسح</button>
+        </div>
+        <span class="chip" id="badge-count">0 عنصر</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>النوع</th>
+              <th>العنوان</th>
+              <th>الموقع</th>
+              <th>مدة</th>
+              <th>الحالة</th>
+              <th>التكلفة (ر.ع)</th>
+              <th>WO/PTW</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="tab-settings" class="grid cols-2 hidden">
+      <div class="card">
+        <h2>نسخ احتياطي</h2>
+        <div class="toolbar">
+          <button class="btn" id="btn-json-export">تصدير JSON</button>
+          <input type="file" id="json-import" accept="application/json" class="hidden" />
+          <button class="btn ghost" id="btn-json-import">استيراد JSON</button>
+        </div>
+        <p class="muted">يُنصح بأخذ نسخة دورية.</p>
+      </div>
+      <div class="card">
+        <h2>تهيئة/إعادة ضبط</h2>
+        <button class="btn danger" id="btn-reset">حذف كل البيانات (محليًا)</button>
+        <p class="muted">تحذير: غير قابل للاسترجاع إلا إذا عندك نسخة.</p>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating" id="fab">➕ إضافة سريعة</button>
+
+  <!-- نافذة طباعة/تفاصيل -->
+  <template id="detail-template">
+    <div class="print-wrap">
+      <h2>ملخص الشغل</h2>
+      <div id="d-head" class="muted"></div>
+      <div class="divider"></div>
+      <div id="d-body"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
